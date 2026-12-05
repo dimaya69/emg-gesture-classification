@@ -7,6 +7,7 @@ DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "online_shoppers_inte
 def load_data(path=DATA_PATH):
     df = pd.read_csv(path)
     df["Revenue"] = df["Revenue"].astype(int)
+    df["Weekend"] = df["Weekend"].astype(int)
     return df
 
 def split_data(df, test_size=0.2, seed=42):
